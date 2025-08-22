@@ -1,11 +1,10 @@
-import { LooseAuthProp } from '@clerk/clerk-sdk-node';
+import express from "express";
 
-// This declares a global module modification.
 declare global {
-  namespace Express {
-    // This merges our 'auth' property into the existing Request interface.
-    interface Request {
-      auth: any;
+    namespace Express {
+        interface Request {
+            user?: any; // You can replace `any` with a specific type for `user`
+        }
     }
-  }
 }
+

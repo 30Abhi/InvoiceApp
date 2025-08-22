@@ -2,7 +2,7 @@ import { Router } from "express";
 import { getAuth, requireAuth } from "@clerk/express"; // New import
 import { requireRole } from "../middleware/auth";
 import upload from "../utils/handleuploads";
-import { createRequest, getAllRequests, getApprovedRequests, getmyRequest, getPendingRequests, getRejectedRequests, updateRequest } from "../controllers/request.controller";
+import { createRequest, getAllRequests, getApprovedRequests, getMyRequest, getPendingRequests, getRejectedRequests, updateRequest } from "../controllers/request.controller";
 
 const route = Router();
 
@@ -17,7 +17,23 @@ route.post("/test", async (req, res) => {
 route.post("/createRequest", requireAuth(),requireRole("employee"), upload.single('file'),createRequest);
 
 
-route.get("/myRequest", requireAuth(),requireRole("employee"),getmyRequest);
+route.get("/myRequest", 
+  (req, res, next) => {
+    console.log("1. requireAuth middleware");
+    next();
+  },
+  requireAuth(),
+  (req, res, next) => {
+    console.log("2. requireRole middleware");
+    next();
+  },
+  requireRole("employee"),
+  (req, res, next) => {
+    console.log("3. getMyRequest controller");
+    next();
+  },
+  getMyRequest
+);
 
 route.put("/updateRequest", requireAuth(),requireRole("manager"),updateRequest);
 

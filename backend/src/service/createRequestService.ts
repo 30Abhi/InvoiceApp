@@ -13,7 +13,7 @@ export const createRequestService = async (
 ): Promise<IRequest> => {
   try {
     //new request document 
-    const newRequest = new RequestModel({
+    const newRequest =await new RequestModel({
       title,
       date,
       currency,
