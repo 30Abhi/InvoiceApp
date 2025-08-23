@@ -30,7 +30,7 @@ export default function RequestPage() {
 	const [loadingList, setLoadingList] = useState(false);
 
 	const apiBaseUrl = useMemo(() => {
-		return (import.meta as any).env?.Backend_URL ?? "http://localhost:4000";
+		return (import.meta as any).env?.VITE_API_URL ;
 	}, []);
 
 	const getAuthHeader = useCallback(async () => {
