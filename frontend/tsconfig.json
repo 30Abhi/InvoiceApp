@@ -5,9 +5,12 @@
     { "path": "./tsconfig.node.json" }
   ],
     "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["./src/*"]
+       "jsx": "react-jsx",
+      "noUnusedLocals": false,
+      "noUnusedParameters": false,
+      "baseUrl": ".",
+      "paths": {
+        "@/*": ["./src/*"]
     }
   }
 }
