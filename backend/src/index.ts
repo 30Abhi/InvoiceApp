@@ -12,7 +12,7 @@ dotenv.config();
 const app = express();
 app.use(bodyParser.json());
 app.use(cors({
-  origin: "http://localhost:5173", // change to your front-end origin (or use a regex/env)
+  origin: process.env.FRONTEND_URL , // change to your front-end origin (or use a regex/env)
   methods: ["GET","POST","PUT","DELETE","OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With", "Accept"],
   credentials: true
