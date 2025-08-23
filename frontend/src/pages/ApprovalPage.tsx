@@ -22,7 +22,9 @@ export default function ApprovalPage() {
 	const [actionBusyId, setActionBusyId] = useState<string | null>(null);
 
 	const apiBaseUrl = useMemo(() => {
-		return (import.meta as any).env?.VITE_API_URL ?? "http://localhost:4000";
+		console.log("API Base URL:", (import.meta as any).env);
+		return (import.meta as any).env?.VITE_API_URL  ;
+
 	}, []);
 
 	const getAuthHeader = useCallback(async () => {
